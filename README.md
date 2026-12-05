@@ -388,8 +388,8 @@ Example response from the API reference, abridged — real values depend on the 
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | object |  |
-| `pagination.total_results` | object |  |
+| `pagination.total_pages` | null |  |
+| `pagination.total_results` | null |  |
 
 ## Shopify Collections API
 
@@ -512,7 +512,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[]` | object[] |  |
 | `results[].id` | integer |  |
 | `results[].url` | string |  |
-| `results[].image` | object |  |
+| `results[].image` | null |  |
 | `results[].title` | string |  |
 | `results[].handle` | string |  |
 | `results[].updated_at` | string |  |
@@ -523,8 +523,8 @@ Example response from the API reference, abridged — real values depend on the 
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
-| `pagination.total_pages` | object |  |
-| `pagination.total_results` | object |  |
+| `pagination.total_pages` | null |  |
+| `pagination.total_results` | null |  |
 
 ## Shopify Product API
 
