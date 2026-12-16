@@ -17,10 +17,10 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Shopify Apps API](#shopify-apps-api) | `/v2/shopify/apps` | 1 | Retrieve structured details about any Shopify App Store listing, including title, logo, screenshots, pricing plans, categories, and description. |
-| [Shopify Catalog API](#shopify-catalog-api) | `/v2/shopify/catalog` | 1 | List products from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. |
-| [Shopify Collections API](#shopify-collections-api) | `/v2/shopify/collections` | 1 | List collections from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. |
-| [Shopify Product API](#shopify-product-api) | `/v2/shopify/product` | 1 | Extract full product details from any Shopify store product page, including title, variants, pricing, images, inventory, and options. |
+| [Shopify Apps API](#shopify-apps-api) | `/v2/shopify/apps` | 100 | Retrieve structured details about any Shopify App Store listing, including title, logo, screenshots, pricing plans, categories, and description. |
+| [Shopify Catalog API](#shopify-catalog-api) | `/v2/shopify/catalog` | 100 | List products from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. |
+| [Shopify Collections API](#shopify-collections-api) | `/v2/shopify/collections` | 100 | List collections from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. |
+| [Shopify Product API](#shopify-product-api) | `/v2/shopify/product` | 100 | Extract full product details from any Shopify store product page, including title, variants, pricing, images, inventory, and options. |
 
 ## Table of contents
 
@@ -55,7 +55,7 @@ pip install requests        # Python
 
 Retrieve structured details about any Shopify App Store listing, including title, logo, screenshots, pricing plans, categories, and description.
 
-`GET | POST https://api.piloterr.com/v2/shopify/apps` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/shopify/apps` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -196,7 +196,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List products from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice.
 
-`GET | POST https://api.piloterr.com/v2/shopify/catalog` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/shopify/catalog` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -395,7 +395,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List collections from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice.
 
-`GET | POST https://api.piloterr.com/v2/shopify/collections` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/shopify/collections` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -530,7 +530,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Extract full product details from any Shopify store product page, including title, variants, pricing, images, inventory, and options.
 
-`GET | POST https://api.piloterr.com/v2/shopify/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/shopify/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -795,7 +795,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/shopify/apps` **1**, `/v2/shopify/catalog` **1**, `/v2/shopify/collections` **1**, `/v2/shopify/product` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/shopify/apps` **100**, `/v2/shopify/catalog` **100**, `/v2/shopify/collections` **100**, `/v2/shopify/product` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Shopify API return?
 
