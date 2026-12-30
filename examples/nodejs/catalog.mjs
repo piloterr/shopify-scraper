@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node catalog.mjs
 
 const params = new URLSearchParams({
-  "query": "https://www.decathlon.com",
+  "query": "decathlon.com",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/shopify/catalog?${params}`, {

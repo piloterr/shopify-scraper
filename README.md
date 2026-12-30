@@ -1,26 +1,26 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Shopify Scraper API by Piloterr – scrape Shopify data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=shopify-scraper"><img src="images/banner.png" alt="Shopify Scraper API by Piloterr – scrape Shopify data as JSON" width="100%"></a>
 </p>
 
 # Shopify Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=shopify-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Shopify Scraper API** lets you extract public data from Shopify as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Shopify Apps API** — Retrieve structured details about any Shopify App Store listing, including title, logo, screenshots, pricing plans, categories, and description.
-- **Shopify Catalog API** — List products from a Shopify shop.
-- **Shopify Collections API** — List collections from a Shopify shop.
-- **Shopify Product API** — Extract full product details from any Shopify store product page, including title, variants, pricing, images, inventory, and options.
+- **Shopify Apps API** — Read a Shopify App Store listing from its URL: title, logo, description, screenshots and pricing plans of the app.
+- **Shopify Catalog API** — List the products of any public Shopify shop from its domain, with prices, variants, stock flags and images, for price and catalog monitoring.
+- **Shopify Collections API** — List the collections of any public Shopify shop from its domain, with titles, links, product counts and images, to map how a store is organised.
+- **Shopify Product API** — Get the public product data of a Shopify store from a product page URL: title, vendor, variants, prices, options and images.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Shopify Apps API](#shopify-apps-api) | `/v2/shopify/apps` | 100 | Retrieve structured details about any Shopify App Store listing, including title, logo, screenshots, pricing plans, categories, and description. |
-| [Shopify Catalog API](#shopify-catalog-api) | `/v2/shopify/catalog` | 100 | List products from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. |
-| [Shopify Collections API](#shopify-collections-api) | `/v2/shopify/collections` | 100 | List collections from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice. |
-| [Shopify Product API](#shopify-product-api) | `/v2/shopify/product` | 100 | Extract full product details from any Shopify store product page, including title, variants, pricing, images, inventory, and options. |
+| [Shopify Apps API](#shopify-apps-api) | `/v2/shopify/apps` | 100 | Read a Shopify App Store listing from its URL |
+| [Shopify Catalog API](#shopify-catalog-api) | `/v2/shopify/catalog` | 100 | List the products of any public Shopify shop from its domain, with prices, variants, stock flags and images, for price and catalog monitoring. |
+| [Shopify Collections API](#shopify-collections-api) | `/v2/shopify/collections` | 100 | List the collections of any public Shopify shop from its domain, with titles, links, product counts and images, to map how a store is organised. |
+| [Shopify Product API](#shopify-product-api) | `/v2/shopify/product` | 100 | Get the public product data of a Shopify store from a product page URL |
 
 ## Table of contents
 
@@ -39,7 +39,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=shopify-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -53,7 +53,7 @@ pip install requests        # Python
 
 ## Shopify Apps API
 
-Retrieve structured details about any Shopify App Store listing, including title, logo, screenshots, pricing plans, categories, and description.
+Read a Shopify App Store listing from its URL: title, logo, description, screenshots and pricing plans of the app.
 
 `GET | POST https://api.piloterr.com/v2/shopify/apps` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -61,7 +61,7 @@ Retrieve structured details about any Shopify App Store listing, including title
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | URL of the Shopify App Store listing to scrape. |
+| `query` | string | ✅ | Full URL of an app listing on apps.shopify.com, starting with https://. |
 
 ### Python example
 
@@ -156,21 +156,21 @@ Example response from the API reference, abridged — real values depend on the 
       "name": "Forever Free",
       "price": "Free",
       "features": [
-        "Google rich snippets & Google MyBusiness",
-        "Carousels (Video, Cards, Testimonials)"
+        "Review widget & star rating badge",
+        "Google reviews sync & rich snippets"
       ]
     },
     {
       "name": "Awesome",
       "price": "$15/month",
       "features": [
-        "Meta & TikTokShop sync, SocialMedia push",
-        "Coupons & Referrals"
+        "130+ integrations, inc. Klaviyo, Gorgias",
+        "Meta & TikTokShop sync, SocialMedia push"
       ]
     }
   ],
   "categories": [],
-  "description": "Sell more with unlimited product reviews, UGC, star ratings, and testimonials. Judge.me boosts conversion rate with unlimited product rev…"
+  "description": "Sell more with unlimited product reviews, UGC, star ratings, Google reviews and testimonials Driving traffic is only half the battle – tr…"
 }
 ```
 
@@ -178,23 +178,23 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `logo` | string |  |
-| `title` | string |  |
-| `handle` | string |  |
-| `images[]` | object[] |  |
+| `url` | string | Listing URL |
+| `logo` | string | App icon URL |
+| `title` | string | Name of the app |
+| `handle` | string | URL slug of the listing |
+| `images[]` | object[] | Screenshots: url and description |
 | `images[].url` | string |  |
 | `images[].description` | string |  |
-| `pricing[]` | object[] |  |
+| `pricing[]` | object[] | Plans: name, price and features |
 | `pricing[].name` | string |  |
 | `pricing[].price` | string |  |
 | `pricing[].features` | string[] |  |
-| `categories` | any[] |  |
-| `description` | string |  |
+| `categories` | any[] | Categories of the listing: title and url |
+| `description` | string | Description text of the listing |
 
 ## Shopify Catalog API
 
-List products from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice.
+List the products of any public Shopify shop from its domain, with prices, variants, stock flags and images, for price and catalog monitoring.
 
 `GET | POST https://api.piloterr.com/v2/shopify/catalog` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -202,9 +202,9 @@ List products from a Shopify shop. query is the shop domain or a URL on that sho
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Shop domain or a URL on that shop. |
+| `query` | string | ✅ | Domain of a public Shopify shop, or any URL on it. |
 | `page` | number | — | Page number, starting at 1. |
-| `limit` | number | — | How many items to return on this page. |
+| `limit` | number | — | Products per page, from 1 to 250. Default 30. |
 
 ### Python example
 
@@ -217,7 +217,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/shopify/catalog",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.decathlon.com",
+        "query": "decathlon.com",
     },
     timeout=120,
 )
@@ -287,7 +287,7 @@ type ShopifyCatalog = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.decathlon.com",
+  "query": "decathlon.com",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/shopify/catalog?${params}`, {
@@ -308,7 +308,7 @@ POST https://api.piloterr.com/v2/shopify/catalog
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.decathlon.com"}
+{"query": "decathlon.com"}
 ```
 </details>
 
@@ -320,23 +320,22 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": 8209730371646,
-      "url": "https://www.decathlon.com/products/men-s-hiking-jacket-mh500-brown",
+      "id": 15612337979454,
+      "url": "https://decathlon.com/products/quechua-men-s-mh500-synthetic-puffer-jacket-500",
       "tags": [
         "Down Jackets",
         "FAMILY: 11413"
       ],
       "image": {
         "alt": null,
-        "src": "https://cdn.shopify.com/s/files/1/1330/6287/files/default_61e4eded-7b52-4c7e-b922-fdfec444efd1.jpg?v=1793283479",
+        "src": "https://cdn.shopify.com/s/files/1/1330/6287/files/default_4ec00ea2-2b7a-4252-9bc1-2f72fe2a41c2.jpg?v=1797523774",
         "width": 969,
         "height": 969,
         "position": 1
       },
       "title": "Quechua Men’s MH500 Synthetic Puffer Jacket",
-      "handle": "men-s-hiking-jacket-mh500-brown",
+      "handle": "quechua-men-s-mh500-synthetic-puffer-jacket-500",
       "images": [
-        {},
         {}
       ],
       "vendor": "Quechua",
@@ -344,20 +343,19 @@ Example response from the API reference, abridged — real values depend on the 
         {}
       ],
       "variants": [
-        {},
         {}
       ],
-      "created_at": "2026-08-10T07:57:16-07:00",
-      "updated_at": "2026-10-30T10:41:35-07:00",
+      "created_at": "2026-12-17T08:04:15-08:00",
+      "updated_at": "2026-12-28T10:54:31-08:00",
       "description": "When the temperature drops, this down jacket is your perfect companion, offering warmth, slim fit, a hood and ideal comfort for your excu…",
       "product_type": "Padded Jacket",
-      "published_at": "2026-10-29T06:59:49-07:00"
+      "published_at": "2026-12-18T08:17:29-08:00"
     }
   ],
   "pagination": {
-    "next": "https://www.decathlon.com/products.json?limit=1&page=2",
+    "next": "https://decathlon.com/products.json?limit=2&page=2",
     "page": 1,
-    "per_page": 1,
+    "per_page": 2,
     "total_pages": null,
     "total_results": null
   }
@@ -368,7 +366,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Products of the page: id, title, handle, url, vendor, product_type, tags, description, published_at, created_at, updated_at, image, images, options and variants |
 | `results[].id` | integer |  |
 | `results[].url` | string |  |
 | `results[].tags` | string[] |  |
@@ -384,7 +382,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].description` | string |  |
 | `results[].product_type` | string |  |
 | `results[].published_at` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results and total_pages (always null), and next, the address of the following page of the shop feed or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -393,7 +391,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Shopify Collections API
 
-List collections from a Shopify shop. query is the shop domain or a URL on that shop. page and limit choose the slice.
+List the collections of any public Shopify shop from its domain, with titles, links, product counts and images, to map how a store is organised.
 
 `GET | POST https://api.piloterr.com/v2/shopify/collections` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -401,9 +399,9 @@ List collections from a Shopify shop. query is the shop domain or a URL on that 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Shop domain or a URL on that shop. |
+| `query` | string | ✅ | Domain of a public Shopify shop, or any URL on it. |
 | `page` | number | — | Page number, starting at 1. |
-| `limit` | number | — | How many items to return on this page. |
+| `limit` | number | — | Collections per page, from 1 to 250. Default 30. |
 
 ### Python example
 
@@ -416,7 +414,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/shopify/collections",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.decathlon.com",
+        "query": "decathlon.com",
     },
     timeout=120,
 )
@@ -433,7 +431,13 @@ type ShopifyCollections = {
   results?: {
     id?: number;
     url?: string;
-    image?: unknown;
+    image?: {
+      alt?: string;
+      src?: string;
+      width?: unknown;
+      height?: unknown;
+      position?: unknown;
+    };
     title?: string;
     handle?: string;
     updated_at?: string;
@@ -442,7 +446,7 @@ type ShopifyCollections = {
     products_count?: number;
   }[];
   pagination?: {
-    next?: string;
+    next?: unknown;
     page?: number;
     per_page?: number;
     total_pages?: unknown;
@@ -451,7 +455,7 @@ type ShopifyCollections = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.decathlon.com",
+  "query": "decathlon.com",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/shopify/collections?${params}`, {
@@ -472,7 +476,7 @@ POST https://api.piloterr.com/v2/shopify/collections
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.decathlon.com"}
+{"query": "decathlon.com"}
 ```
 </details>
 
@@ -484,21 +488,27 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": 261040504894,
-      "url": "https://www.decathlon.com/collections/camping-tents-2-3-person",
-      "image": null,
-      "title": "2-Person Tents",
-      "handle": "camping-tents-2-3-person",
-      "updated_at": "2026-10-29T04:06:55-07:00",
-      "description": "<h2><span>The perfect 2-person tent for camping</span></h2>\n<p dir=\"ltr\"><span>Embark on your next outdoor adventure with a Decathlon 2-p…",
-      "published_at": "2021-04-15T12:37:52-07:00",
-      "products_count": 2
+      "id": 261385420862,
+      "url": "https://decathlon.com/collections/memorial-day-sale",
+      "image": {
+        "alt": "Three hikers with large backpacks trekking through a mountain trail with trekking poles, overlooking a scenic alpine landscape.",
+        "src": "https://cdn.shopify.com/s/files/1/1330/6287/collections/8581395-context_image-p2177921.jpg?v=1745537423",
+        "width": null,
+        "height": null,
+        "position": null
+      },
+      "title": "Memorial Day Outdoor Gear Sale – Up to 50% Off",
+      "handle": "memorial-day-sale",
+      "updated_at": "2026-12-28T04:07:44-08:00",
+      "description": "<p>Shop our Memorial Day Sale before they're gone!</p>",
+      "published_at": "2021-05-17T13:28:10-07:00",
+      "products_count": 17
     }
   ],
   "pagination": {
-    "next": "https://www.decathlon.com/collections.json?limit=1&page=2",
+    "next": null,
     "page": 1,
-    "per_page": 1,
+    "per_page": 250,
     "total_pages": null,
     "total_results": null
   }
@@ -509,18 +519,18 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Collections of the page: id, title, handle, url, description, published_at, updated_at, products_count and image (src, alt, width, height, position). |
 | `results[].id` | integer |  |
 | `results[].url` | string |  |
-| `results[].image` | null |  |
+| `results[].image` | object |  |
 | `results[].title` | string |  |
 | `results[].handle` | string |  |
 | `results[].updated_at` | string |  |
 | `results[].description` | string |  |
 | `results[].published_at` | string |  |
 | `results[].products_count` | integer |  |
-| `pagination` | object |  |
-| `pagination.next` | string |  |
+| `pagination` | object | page, per_page, total_results and total_pages (always null), and next, the address of the following page of the shop feed or null. |
+| `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
 | `pagination.total_pages` | null |  |
@@ -528,7 +538,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Shopify Product API
 
-Extract full product details from any Shopify store product page, including title, variants, pricing, images, inventory, and options.
+Get the public product data of a Shopify store from a product page URL: title, vendor, variants, prices, options and images.
 
 `GET | POST https://api.piloterr.com/v2/shopify/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -536,7 +546,7 @@ Extract full product details from any Shopify store product page, including titl
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | URL of a Shopify product page to scrape. |
+| `query` | string | ✅ | URL of a product page on a Shopify store, containing /products/ and the product handle. |
 
 ### Python example
 
@@ -575,9 +585,22 @@ type ShopifyProduct = {
     created_at?: string;
     product_id?: number;
     updated_at?: string;
+    variant_ids?: number[];
   };
   title?: string;
   handle?: string;
+  images?: {
+    id?: number;
+    alt?: string;
+    src?: string;
+    width?: number;
+    height?: number;
+    position?: number;
+    created_at?: string;
+    product_id?: number;
+    updated_at?: string;
+    variant_ids?: number[];
+  }[];
   vendor?: string;
   options?: {
     id?: number;
@@ -596,18 +619,27 @@ type ShopifyProduct = {
     barcode?: string;
     option1?: string;
     option2?: string;
+    option3?: unknown;
     taxable?: boolean;
+    image_id?: number;
     position?: number;
+    tax_code?: string;
     created_at?: string;
     product_id?: number;
     updated_at?: string;
     weight_unit?: string;
+    quantity_rule?: {
+      max?: unknown;
+      min?: number;
+      increment?: number;
+    };
+    price_currency?: string;
     compare_at_price?: string;
     inventory_policy?: string;
     requires_shipping?: boolean;
     inventory_quantity?: number;
     fulfillment_service?: string;
-    inventory_management?: string;
+    [key: string]: unknown;
   }[];
   body_html?: string;
   created_at?: string;
@@ -615,7 +647,7 @@ type ShopifyProduct = {
   product_type?: string;
   published_at?: string;
   published_scope?: string;
-  template_suffix?: string;
+  template_suffix?: unknown;
 };
 
 const params = new URLSearchParams({
@@ -650,76 +682,104 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": 7017883533374,
-  "tags": "Adult, Boy's, DEAL, FAMILY: 10645, Gift_Ideas, Holiday Product List, Kids, mask-snorkel-fins-set, Men's, WATER_SPORTS, Women's",
+  "id": 7776871448638,
+  "tags": "8883414, All_Camp_Products, Camping_Sleeping_Equipment, FAMILY: 26251, Gender Neutral, Hike_Trek, INVENTORY_FC_IS_NOT_0, NATURE_ID: 26251…",
   "image": {
-    "id": 30763514069054,
-    "alt": "{*blue-8732687*}",
-    "src": "https://cdn.shopify.com/s/files/1/1330/6287/files/8732687-product_image-p2143297.jpg?v=1700515471",
+    "id": 33998371815486,
+    "alt": "{*smoked-black-8883414*}",
+    "src": "https://cdn.shopify.com/s/files/1/1330/6287/files/8883414-product_image-p2585147.jpg?v=1744654367",
     "width": 2000,
     "height": 2000,
     "position": 1,
-    "created_at": "2023-11-15T10:22:37-08:00",
-    "product_id": 7017883533374,
-    "updated_at": "2023-11-20T13:24:31-08:00"
+    "created_at": "2025-04-10T15:51:15-07:00",
+    "product_id": 7776871448638,
+    "updated_at": "2025-04-14T11:12:47-07:00",
+    "variant_ids": [
+      41683565215806,
+      41683565248574
+    ]
   },
-  "title": "Adult's Easybreath Surface Mask Acoustic Valve - 540 Freetalk Jungle",
-  "handle": "adults-easybreath-surface-mask-acoustic-valve-540-freetalk-blue-330093",
-  "vendor": "Subea",
+  "title": "Simond MT500 41°F Polyester Sleeping Bag",
+  "handle": "simond-backpacking-sleeping-bag-mt500-41-f-synthetic-346446",
+  "images": [
+    {
+      "id": 33998371815486,
+      "alt": "{*smoked-black-8883414*}",
+      "src": "https://cdn.shopify.com/s/files/1/1330/6287/files/8883414-product_image-p2585147.jpg?v=1744654367",
+      "width": 2000,
+      "height": 2000,
+      "position": 1,
+      "created_at": "2025-04-10T15:51:15-07:00",
+      "product_id": 7776871448638,
+      "updated_at": "2025-04-14T11:12:47-07:00",
+      "variant_ids": [
+        41683565215806,
+        41683565248574
+      ]
+    }
+  ],
+  "vendor": "Simond",
   "options": [
     {
-      "id": 9022772510782,
+      "id": 9965296058430,
       "name": "Color",
       "values": [
-        "Royal Blue",
-        "Blue"
+        "Smoked Black"
       ],
       "position": 1,
-      "product_id": 7017883533374
+      "product_id": 7776871448638
     },
     {
-      "id": 9022772543550,
+      "id": 9965296091198,
       "name": "Size",
       "values": [
-        "S/M",
-        "ML"
+        "M / 5'2\"–5'5\"",
+        "L / 5'6\"–6'0\""
       ],
       "position": 2,
-      "product_id": 7017883533374
+      "product_id": 7776871448638
     }
   ],
   "variants": [
     {
-      "id": 40088252186686,
-      "sku": "4200766",
-      "grams": 639,
-      "price": "30.00",
-      "title": "Royal Blue / S/M / 8613126",
-      "weight": 0.639,
-      "barcode": "3608390035854",
-      "option1": "Royal Blue",
-      "option2": "S/M",
+      "id": 41683565215806,
+      "sku": "5225525",
+      "grams": 960,
+      "price": "65.00",
+      "title": "Smoked Black / M / 5'2\"–5'5\"",
+      "weight": 0.96,
+      "barcode": "3608391641207",
+      "option1": "Smoked Black",
+      "option2": "M / 5'2\"–5'5\"",
+      "option3": null,
       "taxable": true,
+      "image_id": 33998371815486,
       "position": 1,
-      "created_at": "2023-06-05T04:22:25-07:00",
-      "product_id": 7017883533374,
-      "updated_at": "2024-01-07T11:17:33-08:00",
+      "tax_code": "PC040100",
+      "created_at": "2025-04-08T17:15:03-07:00",
+      "product_id": 7776871448638,
+      "updated_at": "2026-12-28T12:43:35-08:00",
       "weight_unit": "kg",
-      "compare_at_price": "49.99",
+      "quantity_rule": {
+        "max": null,
+        "min": 1,
+        "increment": 1
+      },
+      "price_currency": "USD",
+      "compare_at_price": "99.99",
       "inventory_policy": "deny",
       "requires_shipping": true,
       "inventory_quantity": 0,
-      "fulfillment_service": "manual",
-      "inventory_management": "shopify"
+      "fulfillment_service": "manual"
     }
   ],
-  "body_html": "<h4>Description</h4><p>The Easybreath 540 full-face snorkel mask is designed for use by adults and teens. The mask comes in two different…",
-  "created_at": "2022-07-11T23:04:31-07:00",
-  "updated_at": "2024-01-07T11:17:33-08:00",
-  "product_type": "Diving mask",
-  "published_at": "2022-07-12T10:15:36-07:00",
+  "body_html": "<p>Featuring a mummy shape and snug hood, this trekking sleeping bag helps you recharge with a restful night’s sleep in temperatures abov…",
+  "created_at": "2025-04-08T17:15:03-07:00",
+  "updated_at": "2026-12-28T12:43:35-08:00",
+  "product_type": "Sleeping bag",
+  "published_at": "2025-04-11T13:35:22-07:00",
   "published_scope": "web",
-  "template_suffix": ""
+  "template_suffix": null
 }
 ```
 
@@ -727,9 +787,9 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | integer |  |
-| `tags` | string |  |
-| `image` | object |  |
+| `id` | integer | Product ID |
+| `tags` | string | Comma separated tags |
+| `image` | object | Main image |
 | `image.id` | integer |  |
 | `image.alt` | string |  |
 | `image.src` | string |  |
@@ -739,19 +799,19 @@ Example response from the API reference, abridged — real values depend on the 
 | `image.created_at` | string |  |
 | `image.product_id` | integer |  |
 | `image.updated_at` | string |  |
-| `title` | string |  |
-| `handle` | string |  |
-| `vendor` | string |  |
-| `options[]` | object[] |  |
-| `options[].id` | integer |  |
-| `options[].name` | string |  |
-| `options[].values` | string[] |  |
-| `options[].position` | integer |  |
-| `options[].product_id` | integer |  |
-| `variants[]` | object[] |  |
-| `variants[].id` | integer |  |
-| `variants[].sku` | string |  |
-| `variants[].grams` | integer |  |
+| `image.variant_ids` | integer[] |  |
+| `title` | string | Product name |
+| `handle` | string | URL slug of the product |
+| `images[]` | object[] | Product images |
+| `images[].id` | integer |  |
+| `images[].alt` | string |  |
+| `images[].src` | string |  |
+| `images[].width` | integer |  |
+| `images[].height` | integer |  |
+| `images[].position` | integer |  |
+| `images[].created_at` | string |  |
+| `images[].product_id` | integer |  |
+| `images[].updated_at` | string |  |
 
 ## Code examples in other languages
 
@@ -780,7 +840,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Shopify plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Shopify plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=shopify-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -796,7 +856,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/shopify/apps` **100**, `/v2/shopify/catalog` **100**, `/v2/shopify/collections` **100**, `/v2/shopify/product` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/shopify/apps` **100**, `/v2/shopify/catalog` **100**, `/v2/shopify/collections` **100**, `/v2/shopify/product` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=shopify-scraper) for plans.
 
 ### What data does the Shopify API return?
 
@@ -839,20 +899,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=shopify-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=shopify-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=shopify-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=shopify-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Shopify is a trademark of its respective owner. This repository is not affiliated with or endorsed by Shopify. Examples are released under the MIT license.</sub>

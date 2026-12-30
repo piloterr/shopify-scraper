@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php collections.php
 
 $params = http_build_query([
-    'query' => 'https://www.decathlon.com',
+    'query' => 'decathlon.com',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/shopify/collections?' . $params);
